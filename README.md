@@ -182,7 +182,7 @@ git clone https://github.com/samukbg/Jarvis-Live.git
 cd Jarvis-Live
 
 mkdir -p paca
-cp .env.example paca/.env
+cp paca/.env.example paca/.env
 # edit paca/.env: set API_KEY (openssl rand -hex 24) and GEMINI_API_KEY
 
 ./boot.sh          # macOS / Linux
@@ -325,7 +325,7 @@ The refresh token is kept on your computer next to the other calendar accounts a
 
 ## ⚙️ Configuration
 
-Everything lives in `paca/.env` (see [`.env.example`](.env.example)); every setting is optional except the keys.
+Everything lives in `paca/.env` (see [`paca/.env.example`](paca/.env.example)); every setting is optional except the keys.
 
 | Variable | Purpose |
 | :-- | :-- |
