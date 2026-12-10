@@ -3,7 +3,8 @@ import { randomBytes } from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+const ENV_FILE = process.env.JARVIS_HOME ? path.join(process.env.JARVIS_HOME, '.env') : path.resolve(__dirname, '../paca/.env');
+dotenv.config({ path: ENV_FILE });
 
 // No API_KEY in .env: generate one for this run (never fall back to a well-known default).
 if (!process.env.API_KEY) {
@@ -2888,7 +2889,7 @@ async function syncGeminiLiveState() {
   }
 }
 
-const ENV_FILE = process.env.JARVIS_HOME ? path.join(process.env.JARVIS_HOME, '.env') : path.resolve(__dirname, '../.env');
+// ENV_FILE is resolved once at startup; voice settings persist to the same paca/.env file.
 // LFM was the default for a day: back to Gemini Live once, a later LFM choice stays.
 if (process.env.LIVE_VOICE_PROVIDER === 'lfm' && process.env.LIVE_VOICE_DEFAULT_GEMINI !== '1') {
   try {
