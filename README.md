@@ -181,8 +181,9 @@ flowchart LR
 git clone https://github.com/samukbg/Jarvis-Live.git
 cd Jarvis-Live
 
-cp .env.example .env
-# edit .env: set API_KEY (openssl rand -hex 24) and GEMINI_API_KEY
+mkdir -p paca
+cp .env.example paca/.env
+# edit paca/.env: set API_KEY (openssl rand -hex 24) and GEMINI_API_KEY
 
 ./boot.sh          # macOS / Linux
 # boot.bat         # Windows
@@ -309,7 +310,7 @@ Turn **one portrait photo** into a real-time talking avatar, and optionally give
 1. In the [Google Cloud console](https://console.cloud.google.com/), create (or pick) a project and enable the **Google Calendar API**.
 2. Set up the **OAuth consent screen** (External, in testing is fine) and add your Google account as a test user.
 3. **Credentials → Create credentials → OAuth client ID → Desktop app**. Google accepts any `http://localhost` port for Desktop clients, so Jarvis signs in through `http://localhost:<PORT>/api/calendar/google/callback` (`PORT` defaults to `4000`). Open the Jarvis web client on the same computer as the server for this step.
-4. Put the client's ID and secret in `.env` as `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET`, restart the server, then **Settings → Calendar → Add → Google**.
+4. Put the client's ID and secret in `paca/.env` as `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET`, restart the server, then **Settings → Calendar → Add → Google**.
 
 The refresh token is kept on your computer next to the other calendar accounts and only ever sent to Google.
 
@@ -324,7 +325,7 @@ The refresh token is kept on your computer next to the other calendar accounts a
 
 ## ⚙️ Configuration
 
-Everything lives in `.env` (see [`.env.example`](.env.example)); every setting is optional except the keys.
+Everything lives in `paca/.env` (see [`.env.example`](.env.example)); every setting is optional except the keys.
 
 | Variable | Purpose |
 | :-- | :-- |
