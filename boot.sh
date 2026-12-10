@@ -26,7 +26,7 @@ for port in 4000 11433; do
   if busy "$port"; then warn "Port $port is already in use. Stop whatever is using it (or a previous Jarvis) first."; exit 1; fi
 done
 
-[ -f .env ] || warn "No .env found: copy .env.example to .env and set API_KEY and GEMINI_API_KEY."
+[ -f paca/.env ] || warn "No paca/.env found: copy paca/.env.example to paca/.env and set API_KEY and GEMINI_API_KEY."
 [ -d node_modules ] || { say "Installing web client dependencies..."; npm install --no-fund --no-audit; }
 [ -d backend/node_modules ] || { say "Installing backend dependencies..."; (cd backend && npm install --no-fund --no-audit); }
 
