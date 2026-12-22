@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "organization": "Digital Vertise",
+  "orchestrator": {
+    "id": "agent-zero",
+    "name": "Agent Zero",
+    "role": "chief-orchestrator",
+    "status": "target-not-connected",
+    "authority": [
+      "plan",
+      "delegate",
+      "supervise",
+      "recover",
+      "report"
+    ],
+    "runtime": null
+  },
+  "interface": {
+    "id": "jarvis-live",
+    "name": "Jarvis Live",
+    "role": "user-interface",
+    "status": "frontend-deployed-backend-unverified",
+    "repository": "DigitalVertise/jarvis-live",
+    "vercelProject": "jarvis-live"
+  },
+  "businessSystem": {
+    "id": "hyperlevel",
+    "name": "GoHyperLevel",
+    "role": "business-operating-system",
+    "status": "deployment-and-mcp-unverified",
+    "url": "https://agency.digitalvertise.com",
+    "mcp": {
+      "transport": "unverified",
+      "endpoint": null,
+      "auth": "unverified",
+      "defaultScope": "read-only"
+    }
+  },
+  "temporaryRoles": [
+    {
+      "id": "ai-project-manager",
+      "role": "portfolio-manager",
+      "status": "temporarily-covered-by-chatgpt-session",
+      "persistent": false
+    }
+  ],
+  "workers": [
+    {
+      "id": "research",
+      "role": "research-and-validation",
+      "status": "unassigned"
+    },
+    {
+      "id": "solution-architect",
+      "role": "architecture-and-integration-design",
+      "status": "unassigned"
+    },
+    {
+      "id": "software-engineer",
+      "role": "application-development",
+      "status": "unassigned"
+    },
+    {
+      "id": "marketing",
+      "role": "campaigns-and-content",
+      "status": "unassigned"
+    },
+    {
+      "id": "seo",
+      "role": "seo-and-organic-growth",
+      "status": "unassigned"
+    },
+    {
+      "id": "sales",
+      "role": "lead-qualification-and-sales-ops",
+      "status": "unassigned"
+    },
+    {
+      "id": "qa-security",
+      "role": "testing-and-security",
+      "status": "unassigned"
+    },
+    {
+      "id": "devops",
+      "role": "deployment-and-observability",
+      "status": "unassigned"
+    },
+    {
+      "id": "customer-success",
+      "role": "support-and-retention",
+      "status": "unassigned"
+    }
+  ],
+  "policy": {
+    "testRuns": "auto-approved-when-non-production-isolated-and-no-real-customer-impact",
+    "productionChanges": "approval-gated",
+    "externalMessages": "approval-gated",
+    "financialActions": "approval-gated",
+    "credentialChanges": "approval-gated",
+    "destructiveDataChanges": "approval-gated",
+    "paidInfrastructure": "disabled-by-default"
+  }
+}
