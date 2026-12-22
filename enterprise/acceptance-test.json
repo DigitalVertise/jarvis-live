@@ -1,0 +1,51 @@
+{
+  "id": "DV-AI-BOOTSTRAP-001",
+  "name": "Read-only AI enterprise connectivity smoke test",
+  "environment": "non-production",
+  "approval": "owner-authorized-auto-approval",
+  "mode": "read-only",
+  "steps": [
+    {
+      "id": "jarvis-ui",
+      "check": "Jarvis frontend returns a successful response"
+    },
+    {
+      "id": "jarvis-api",
+      "check": "Persistent Jarvis backend health endpoint responds"
+    },
+    {
+      "id": "agent-zero-auth",
+      "check": "Backend authenticates to Agent Zero"
+    },
+    {
+      "id": "worker-inventory",
+      "check": "Agent Zero returns worker/tool inventory"
+    },
+    {
+      "id": "hyperlevel-mcp-auth",
+      "check": "Backend authenticates to HyperLevel MCP"
+    },
+    {
+      "id": "hyperlevel-read",
+      "check": "Read-only discovery against designated test scope"
+    },
+    {
+      "id": "jarvis-render",
+      "check": "Jarvis displays test status and results"
+    },
+    {
+      "id": "audit",
+      "check": "Audit record captures request, actor, tool, result and duration"
+    }
+  ],
+  "prohibitions": [
+    "No production writes",
+    "No customer messages",
+    "No campaign launches",
+    "No billing or payment actions",
+    "No credential disclosure",
+    "No paid infrastructure provisioning"
+  ],
+  "passCriteria": "All checks pass; no prohibited side effects occur.",
+  "failureHandling": "Stop at first unsafe boundary; capture diagnostics; do not claim completion."
+}
